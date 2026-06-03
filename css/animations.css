@@ -1,0 +1,243 @@
+/* ============================================
+   ManyToOne Community - Animaciones
+   ============================================ */
+
+/* ===== Efecto de aparición =====*/
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* ===== Efecto de deslizamiento =====*/
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.6s ease-out;
+}
+
+/* ===== Efecto de luz en hover =====*/
+@keyframes glow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.glow-animation {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ===== Efecto de flecha que se mueve =====*/
+@keyframes bounceArrow {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+.bounce-arrow {
+  animation: bounceArrow 1s ease-in-out infinite;
+}
+
+/* ===== Efecto de rotación =====*/
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 2s linear infinite;
+}
+
+/* ===== Transiciones suaves =====*/
+.transition-smooth {
+  transition: all var(--transition-normal);
+}
+
+/* ===== Efecto de pulso =====*/
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ===== Línea que se anima =====*/
+@keyframes sliceIn {
+  0% {
+    width: 0;
+  }
+  to {
+    width: calc(100% - 2.5rem);
+  }
+}
+
+/* ===== Efecto de escala en hover =====*/
+@keyframes scaleUp {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* ===== Card flip 3D =====*/
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* ===== Entrada en cascada =====*/
+.stagger-in > * {
+  opacity: 0;
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.stagger-in > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-in > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-in > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-in > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-in > *:nth-child(5) { animation-delay: 0.5s; }
+
+/* ===== Efecto de sombra en hover =====*/
+.shadow-hover {
+  transition: box-shadow var(--transition-fast);
+}
+
+.shadow-hover:hover {
+  box-shadow: 0 10px 30px rgba(2, 200, 237, 0.3);
+}
+
+/* ===== Efecto de borde que crece =====*/
+.border-grow {
+  border: 1px solid var(--color-primary-blue);
+  position: relative;
+  overflow: hidden;
+}
+
+.border-grow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--color-primary-blue), transparent);
+  animation: slideHorizontal 0.6s ease-in-out;
+}
+
+@keyframes slideHorizontal {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* ===== Gradient animado =====*/
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-animated {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+/* ===== Efecto de movimiento suave =====*/
+.smooth-move {
+  transition: all var(--transition-normal) ease-in-out;
+}
+
+.smooth-move:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== Text reveal animation =====*/
+@keyframes textReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.text-reveal {
+  animation: textReveal 0.8s ease-out;
+}
+
+/* ===== Efecto de desenfoque en entrada =====*/
+.blur-in {
+  animation: blurIn 0.6s ease-out;
+}
+
+@keyframes blurIn {
+  from {
+    filter: blur(10px);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}

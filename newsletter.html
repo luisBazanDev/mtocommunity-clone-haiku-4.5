@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blog y Newsletter de ManyToOne Community">
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="https://cdn.mtocommunity.com/favicon-32x32.png">
+  
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <style>
+    .blog-card {
+      background: linear-gradient(to bottom, rgba(2, 200, 237, 0.05), rgba(228, 20, 118, 0.05));
+      border-radius: 1rem;
+      padding: var(--spacing-6);
+      transition: transform var(--transition-normal);
+      border-left: 4px solid var(--color-primary-blue);
+    }
+
+    .blog-card:hover {
+      transform: translateX(5px);
+      border-left-color: var(--color-primary-red);
+    }
+
+    .blog-date {
+      font-size: 0.875rem;
+      color: var(--color-primary-blue);
+      font-weight: 600;
+      margin-bottom: var(--spacing-2);
+    }
+
+    .blog-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: var(--spacing-2);
+      color: var(--color-text-white);
+    }
+
+    .blog-excerpt {
+      color: var(--color-text-gray);
+      font-size: 0.95rem;
+      margin-bottom: var(--spacing-4);
+      line-height: 1.6;
+    }
+
+    .blog-meta {
+      display: flex;
+      gap: var(--spacing-4);
+      font-size: 0.875rem;
+      color: var(--color-text-gray-light);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-8);
+    }
+
+    @media (min-width: 768px) {
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+  
+  <title>Blog - ManyToOne Community</title>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="/" class="navbar-logo">
+      <img src="https://cdn.mtocommunity.com/mto/mto_transparent_background.svg" alt="MTO Logo">
+    </a>
+
+    <div class="navbar-desktop">
+      <a href="/#home">Inicio</a>
+      <a href="/#about-us">Nosotros</a>
+      <a href="teams.html">Equipos</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="staff.html">Staff</a>
+      <a href="newsletter.html">Blog</a>
+    </div>
+
+    <a href="https://discord.mtocommunity.com/" class="btn btn-border-blue navbar-contact" target="_blank">
+      <span>Contáctanos</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor">
+        <path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h306.7L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/>
+      </svg>
+    </a>
+
+    <button class="navbar-toggle">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor">
+        <path d="M0 96c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32m0 160c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32m448 160c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h384c17.7 0 32 14.3 32 32"/>
+      </svg>
+    </button>
+  </nav>
+
+  <div class="navbar-mobile">
+    <a href="/#home">Inicio</a>
+    <a href="/#about-us">Nosotros</a>
+    <a href="teams.html">Equipos</a>
+    <a href="agenda.html">Agenda</a>
+    <a href="staff.html">Staff</a>
+    <a href="newsletter.html">Blog</a>
+    <a href="https://discord.mtocommunity.com/" class="btn btn-border-blue navbar-contact" target="_blank">
+      <span>Contáctanos</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor">
+        <path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h306.7L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <!-- Header -->
+    <section class="py-8">
+      <div class="container text-center">
+        <p class="section-label">RECURSOS</p>
+        <h1 class="section-title">BLOG & NEWSLETTER</h1>
+        <p class="section-subtitle">
+          Descubre artículos, tutoriales y recursos creados por nuestra comunidad para ayudarte en tu camino de aprendizaje.
+        </p>
+      </div>
+    </section>
+
+    <!-- Blog Posts -->
+    <section class="py-8">
+      <div class="container">
+        <h2 class="section-title text-center mb-8">Artículos Recientes</h2>
+        
+        <div class="blog-grid">
+          <!-- Post 1 -->
+          <article class="blog-card">
+            <div class="blog-date">📅 15 de Enero, 2024</div>
+            <h3 class="blog-title">Introducción a React: Conceptos Básicos</h3>
+            <p class="blog-excerpt">
+              Aprende los fundamentos de React, desde componentes hasta hooks. En este artículo cubrimos todo lo que necesitas saber para empezar a trabajar con React.
+            </p>
+            <div class="blog-meta">
+              <span>⏱️ 8 min lectura</span>
+              <span>Por Dev-Team</span>
+            </div>
+          </article>
+
+          <!-- Post 2 -->
+          <article class="blog-card">
+            <div class="blog-date">📅 12 de Enero, 2024</div>
+            <h3 class="blog-title">Robotics 101: Primeros Pasos con Arduino</h3>
+            <p class="blog-excerpt">
+              Guía completa para principiantes en robótica. Aprende a programar tu primer Arduino y crea proyectos interesantes desde cero.
+            </p>
+            <div class="blog-meta">
+              <span>⏱️ 12 min lectura</span>
+              <span>Por IoT-Team</span>
+            </div>
+          </article>
+
+          <!-- Post 3 -->
+          <article class="blog-card">
+            <div class="blog-date">📅 10 de Enero, 2024</div>
+            <h3 class="blog-title">Fundamentos de Redes: TCP/IP Explicado</h3>
+            <p class="blog-excerpt">
+              Entiende cómo funcionan las redes modernas. Cubrimos TCP/IP, protocolos, puertos y todo lo esencial para trabajar con redes.
+            </p>
+            <div class="blog-meta">
+              <span>⏱️ 10 min lectura</span>
+              <span>Por Net-Team</span>
+            </div>
+          </article>
+
+          <!-- Post 4 -->
+          <article class="blog-card">
+            <div class="blog-date">📅 8 de Enero, 2024</div>
+            <h3 class="blog-title">JavaScript Asincrónico: Promesas y Async/Await</h3>
+            <p class="blog-excerpt">
+              Domina la programación asincrónica en JavaScript. Explicamos promesas, callbacks y la sintaxis moderna async/await con ejemplos prácticos.
+            </p>
+            <div class="blog-meta">
+              <span>⏱️ 15 min lectura</span>
+              <span>Por Dev-Team</span>
+            </div>
+          </article>
+
+          <!-- Post 5 -->
+          <article class="blog-card">
+            <div class="blog-date">📅 5 de Enero, 2024</div>
+            <h3 class="blog-title">Seguridad en Aplicaciones Web: XSS y CSRF</h3>
+            <p class="blog-excerpt">
+              Aprende sobre las vulnerabilidades más comunes en web. Entendemos XSS, CSRF y otras amenazas, y cómo proteger tus aplicaciones.
+            </p>
+            <div class="blog-meta">
+              <span>⏱️ 11 min lectura</span>
+              <span>Por Dev-Team</span>
+            </div>
+          </article>
+
+          <!-- Post 6 -->
+          <article class="blog-card">
+            <div class="blog-date">📅 2 de Enero, 2024</div>
+            <h3 class="blog-title">Git & GitHub: Versionado de Código Profesional</h3>
+            <p class="blog-excerpt">
+              Domina el control de versiones. Aprende sobre Git, branches, merges y cómo colaborar efectivamente en GitHub.
+            </p>
+            <div class="blog-meta">
+              <span>⏱️ 9 min lectura</span>
+              <span>Por Dev-Team</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="py-8">
+      <div class="container">
+        <h2 class="section-title text-center mb-8">Recursos Útiles</h2>
+        <div class="blog-grid">
+          <div class="blog-card">
+            <h3 class="blog-title">📚 Documentación</h3>
+            <p class="blog-excerpt">
+              Accede a la documentación oficial de las tecnologías más populares: React, Node.js, Python, y más.
+            </p>
+            <a href="#" class="btn btn-border-blue">Explorar</a>
+          </div>
+
+          <div class="blog-card">
+            <h3 class="blog-title">🎥 Tutoriales en Video</h3>
+            <p class="blog-excerpt">
+              Nuestro canal de YouTube contiene cientos de tutoriales gratuitos para aprender desarrollo, IoT y redes.
+            </p>
+            <a href="https://www.youtube.com/@mtocommunity" target="_blank" class="btn btn-border-blue">Ver Canal</a>
+          </div>
+
+          <div class="blog-card">
+            <h3 class="blog-title">🛠️ Proyectos Open Source</h3>
+            <p class="blog-excerpt">
+              Contribuye a nuestros proyectos de código abierto y aprende trabajando con código real y profesional.
+            </p>
+            <a href="https://github.com/mtocommunity" target="_blank" class="btn btn-border-blue">GitHub</a>
+          </div>
+
+          <div class="blog-card">
+            <h3 class="blog-title">💬 Comunidad Discord</h3>
+            <p class="blog-excerpt">
+              Únete a miles de miembros en nuestro Discord para hacer preguntas, compartir experiencias y colaborar.
+            </p>
+            <a href="https://discord.mtocommunity.com/" target="_blank" class="btn btn-border-blue">Unirse</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="py-8 text-center">
+      <div class="container">
+        <h2 class="section-title">Suscríbete a Nuestro Newsletter</h2>
+        <p class="section-subtitle">
+          Recibe nuevos artículos, tutoriales y actualizaciones de la comunidad directamente en tu correo.
+        </p>
+        <form class="flex flex-col gap-4 justify-center items-center">
+          <input 
+            type="email" 
+            placeholder="Tu correo electrónico" 
+            required 
+            style="max-width: 400px; width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--color-primary-blue); border-radius: 0.5rem; background: transparent; color: var(--color-text-white);"
+          >
+          <button type="submit" class="btn btn-primary">Suscribirse</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section footer-logo">
+          <img src="https://cdn.mtocommunity.com/mto/mto_transparent_background.svg" alt="MTO Logo">
+          <span>ManyToOne</span>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">Explora</h4>
+          <a href="/#home" class="footer-link">Inicio</a>
+          <a href="/#about-us" class="footer-link">Nosotros</a>
+          <a href="teams.html" class="footer-link">Equipos</a>
+          <a href="agenda.html" class="footer-link">Agenda</a>
+          <a href="staff.html" class="footer-link">Staff</a>
+          <a href="newsletter.html" class="footer-link">Blog</a>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">Redes Sociales</h4>
+          <a href="https://whatsapp.mtocommunity.com/" target="_blank" class="footer-link">Whatsapp</a>
+          <a href="https://www.facebook.com/mtocommunity" target="_blank" class="footer-link">Facebook</a>
+          <a href="https://www.instagram.com/mtocommunity" target="_blank" class="footer-link">Instagram</a>
+          <a href="https://www.youtube.com/@mtocommunity" target="_blank" class="footer-link">YouTube</a>
+          <a href="https://www.tiktok.com/@mtocommunity" target="_blank" class="footer-link">TikTok</a>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">Contáctanos</h4>
+          <a href="mailto:contact@mtocommunity.com" class="footer-link">contact@mtocommunity.com</a>
+          <a href="https://www.instagram.com/mtocommunity" target="_blank" class="footer-link">| @mtocommunity</a>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">Legal</h4>
+          <a href="https://cdn.mtocommunity.com/legal/TOS.pdf" target="_blank" class="footer-link">Terms</a>
+          <a href="https://cdn.mtocommunity.com/legal/Privacy.pdf" target="_blank" class="footer-link">Privacy</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>©2025 - Copyright 2024-2025. Made with ♡</span>
+        <a href="/">ManyToOne</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="pause-banner">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+      <line x1="12" y1="9" x2="12" y2="13"></line>
+      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+    </svg>
+    <span>Esta comunidad está en pausa desde el 13/01/2026</span>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/cards.js"></script>
+</body>
+</html>

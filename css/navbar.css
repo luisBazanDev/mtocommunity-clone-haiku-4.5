@@ -1,0 +1,202 @@
+/* ============================================
+   ManyToOne Community - Navbar
+   ============================================ */
+
+/* ===== Navbar Principal =====*/
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 4rem;
+  background: linear-gradient(to bottom, rgba(31, 41, 55, 0.9), transparent);
+  padding: var(--spacing-4);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color var(--transition-fast);
+}
+
+.navbar.scrolled {
+  background-color: rgba(31, 41, 55, 0.95);
+}
+
+@media (min-width: 1024px) {
+  .navbar {
+    height: 6rem;
+    padding: 1.5rem var(--spacing-8);
+  }
+}
+
+/* ===== Logo =====*/
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  cursor: pointer;
+}
+
+.navbar-logo img {
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .navbar-logo img {
+    height: 150%;
+  }
+}
+
+/* ===== Menú Desktop =====*/
+.navbar-desktop {
+  display: none;
+  height: 75%;
+  color: var(--color-text-gray);
+  gap: 0;
+}
+
+@media (min-width: 1024px) {
+  .navbar-desktop {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.navbar-desktop a {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  padding: 0 var(--spacing-6);
+  color: var(--color-text-gray);
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.navbar-desktop a:hover {
+  color: var(--color-text-white);
+}
+
+/* Efecto de línea en hover */
+.navbar-desktop a::after {
+  content: '';
+  position: absolute;
+  bottom: 0.25rem;
+  left: var(--spacing-6);
+  height: 0.05rem;
+  width: calc(100% - var(--spacing-12));
+  background: linear-gradient(to right, transparent, var(--color-primary-blue) 50%, transparent);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.navbar-desktop a:hover::after {
+  opacity: 1;
+}
+
+/* ===== Botón de Hamburguesa =====*/
+.navbar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: none;
+  margin-left: auto;
+  z-index: 30;
+}
+
+@media (min-width: 1024px) {
+  .navbar-toggle {
+    display: none;
+  }
+}
+
+.navbar-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: var(--color-text-white);
+  transition: transform var(--transition-normal);
+}
+
+.navbar-toggle.active svg {
+  transform: rotate(90deg);
+}
+
+/* ===== Menú Móvil =====*/
+.navbar-mobile {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 100vh;
+  width: 100%;
+  height: auto;
+  background-color: var(--color-bg-dark);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.25rem;
+  z-index: -1;
+  gap: 2rem;
+  padding-top: 3.5rem;
+  padding-bottom: 2rem;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.navbar-mobile.active {
+  opacity: 1;
+  max-height: fit-content;
+  z-index: 20;
+  padding-top: 6rem;
+}
+
+.navbar-mobile a {
+  color: var(--color-text-white);
+  display: block;
+  padding: var(--spacing-4);
+  transition: color var(--transition-fast);
+}
+
+.navbar-mobile a:hover {
+  color: var(--color-primary-blue);
+}
+
+/* ===== Botón Contact Desktop =====*/
+.navbar-contact {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .navbar-contact {
+    display: flex;
+  }
+}
+
+/* ===== Botón Contact Móvil =====*/
+.navbar-mobile .navbar-contact {
+  display: flex;
+  margin-top: var(--spacing-4);
+}
+
+/* ===== Espaciado para contenido =====*/
+main {
+  margin-top: 4rem;
+  padding-bottom: 100px;
+}
+
+@media (min-width: 1024px) {
+  main {
+    margin-top: 6rem;
+  }
+}

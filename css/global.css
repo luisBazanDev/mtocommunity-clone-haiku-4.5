@@ -1,0 +1,326 @@
+/* ============================================
+   ManyToOne Community - Estilos Globales
+   Código simple para estudiantes
+   ============================================ */
+
+/* ===== Variables de Color =====*/
+:root {
+  /* Colores principales */
+  --color-primary-red: #e41476;
+  --color-primary-red-light: #ec458d;
+  --color-primary-blue: #02c8ed;
+  --color-primary-blue-light: #4bd5f1;
+  
+  /* Fondos */
+  --color-bg-dark: #1f2937;
+  --color-bg-darker: #101b37;
+  --color-bg-gray: #374151;
+  --color-text-white: #ffffff;
+  --color-text-gray: #d1d5db;
+  --color-text-gray-light: #a0aec0;
+  
+  /* Tipografía */
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-serif: 'Georgia', serif;
+  
+  /* Espaciado */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-24: 6rem;
+  
+  /* Transiciones */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
+  --transition-slow: 0.5s ease-in-out;
+}
+
+/* ===== Reset y Base =====*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--color-text-white);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== Container Principal =====*/
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-4);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-8);
+  }
+}
+
+/* ===== Utilidades =====*/
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 {
+  gap: var(--spacing-2);
+}
+
+.gap-4 {
+  gap: var(--spacing-4);
+}
+
+.gap-6 {
+  gap: var(--spacing-6);
+}
+
+.gap-8 {
+  gap: var(--spacing-8);
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.min-h-svh {
+  min-height: 100svh;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-4 {
+  margin-top: var(--spacing-4);
+}
+
+.mt-8 {
+  margin-top: var(--spacing-8);
+}
+
+.mb-4 {
+  margin-bottom: var(--spacing-4);
+}
+
+.mb-8 {
+  margin-bottom: var(--spacing-8);
+}
+
+.pt-8 {
+  padding-top: var(--spacing-8);
+}
+
+.pb-8 {
+  padding-bottom: var(--spacing-8);
+}
+
+.px-4 {
+  padding-left: var(--spacing-4);
+  padding-right: var(--spacing-4);
+}
+
+.py-8 {
+  padding-top: var(--spacing-8);
+  padding-bottom: var(--spacing-8);
+}
+
+/* ===== Tipografía =====*/
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-6);
+}
+
+h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-4);
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-4);
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-gray);
+}
+
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 3.75rem;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  h3 {
+    font-size: 1.875rem;
+  }
+}
+
+/* ===== Secciones =====*/
+section {
+  padding: var(--spacing-16) 0;
+}
+
+section.full-height {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Banner de Pausa =====*/
+.pause-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #facc15;
+  color: #000;
+  padding: var(--spacing-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  z-index: 100;
+  flex-wrap: wrap;
+}
+
+.pause-banner svg {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.pause-banner span {
+  font-weight: 500;
+  font-family: 'Courier New', monospace;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .pause-banner {
+    flex-wrap: nowrap;
+  }
+}
+
+/* ===== Fondo con Grid =====*/
+.bg-grid {
+  background-image: linear-gradient(to right, transparent 79px, #ccc 80px),
+                    linear-gradient(to bottom, transparent 79px, #ccc 80px);
+  background-size: 80px 80px;
+  background-position: 0 0;
+}
+
+.bg-grid-container {
+  position: absolute;
+  top: -10%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  opacity: 0.25;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(circle, black 0%, transparent 100%);
+  mask-image: radial-gradient(circle, black 0%, transparent 100%);
+}
+
+@media (min-width: 1024px) {
+  .bg-grid-container {
+    top: -66.666667%;
+    width: 66.666667%;
+  }
+}
+
+/* ===== Elementos decorativos =====*/
+.bg-blue-glow {
+  position: absolute;
+  bottom: 85%;
+  right: 35%;
+  width: 23%;
+  height: 50%;
+  background-color: var(--color-primary-blue);
+  border-radius: 50%;
+  filter: blur(5rem);
+  opacity: 0.3;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .bg-blue-glow {
+    filter: blur(9.5rem);
+  }
+}
+
+/* ===== Scroll y responsive =====*/
+@media (max-width: 767px) {
+  main {
+    padding-bottom: 120px; /* Espacio para banner de pausa */
+  }
+}
